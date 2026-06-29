@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - WhiteSmile Dental{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold display-4 text-dark mb-2">Get In Touch</h1>
+        <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+            Have any questions about treatments or insurance? We would love to hear from you.
+        </p>
+    </div>
+
+    <div class="row g-5 justify-content-center align-items-stretch">
+        <div class="col-12 col-lg-5">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden rounded-3" style="background-color: #ffffff;">
+                <img src="{% static 'image/image7.png' %}" alt="WhiteSmile Dental Clinic Office" class="img-fluid" style="width: 100%; height: 220px; object-fit: cover;">
+                
+                <div class="p-4">
+                    <h3 class="fw-bold text-dark mb-4 h4">Contact Information</h3>
+                    
+                    <div class="d-flex align-items-start mb-3">
+                        <span class="fs-4 me-3">📍</span>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">Our Location</h6>
+                            <p class="text-muted mb-0">123 Dental Plaza, Medical Zone</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3">
+                        <span class="fs-4 me-3">📞</span>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">Phone Number</h6>
+                            <p class="text-muted mb-0">+91 9536389738</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-0">
+                        <span class="fs-4 me-3">✉️</span>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">Email Address</h6>
+                            <p class="text-muted mb-0">support@whitesmile.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="bg-white p-4 p-md-5 rounded-3 shadow-sm h-100 border-0">
+                <h3 class="fw-bold text-dark mb-4 h4">Send Us a Message</h3>
+                
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Full Name</label>
+                        <input type="text" name="name" class="form-control py-2" placeholder="Your Name" required style="border-radius: 6px;">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Email Address</label>
+                        <input type="email" name="email" class="form-control py-2" placeholder="Your Email" required style="border-radius: 6px;">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">Message</label>
+                        <textarea name="message" class="form-control py-2" rows="5" placeholder="How can we help you?" required style="border-radius: 6px; resize: none;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-2.5 fw-bold" style="border-radius: 6px; background-color: #0d6efd;">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- 1. HOME / HERO SECTION -->
+<section id="home">
+    <div class="position-relative overflow-hidden d-flex align-items-center" 
+         style="min-height: 85vh; background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.85)), url('{% static 'image/image1.png' %}') no-repeat center center / cover;">
+        
+        <div class="container py-5 text-center text-lg-start z-3 position-relative">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-7">
+                    <span class="badge bg-white text-primary fw-bold mb-3 px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;">
+                        ✨ Welcome to WhiteSmile Clinic
+                    </span>
+                    <h1 class="fw-extrabold text-white display-3 mb-4" style="font-family: 'Poppins', sans-serif; font-weight: 800; line-height: 1.25; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">
+                        We Care About Your <br>
+                        <span style="color: #63a4ff; text-shadow: 0 0 15px rgba(99,164,255,0.4);">Beautiful Smile</span>
+                    </h1>
+                    <p class="fs-5 mb-5" style="font-family: 'Inter', sans-serif; font-weight: 400; max-width: 580px; line-height: 1.8; color: #e5e9f0; opacity: 0.95;">
+                        Experience professional dental care solutions engineered by expert doctors and advanced clinical techniques. Your premium journey to perfect oral hygiene begins here.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="{% url 'home' %}#services" class="btn btn-primary btn-lg fw-bold px-5 py-3 shadow-lg" style="border-radius: 50px; font-size: 1.05rem;">Explore Services</a>
+                        <a href="{% url 'booking' %}" class="btn btn-outline-light btn-lg fw-medium px-4 py-3" style="border-radius: 50px; font-size: 1.05rem; backdrop-filter: blur(5px);">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave Shape -->
+        <div class="position-absolute bottom-0 start-0 w-100" style="overflow: hidden; line-height: 0;">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="position: relative; display: block; width: 100%; height: 40px;">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" style="fill: #f8f9fa;"></path>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- 2. OTHER SECTIONS -->
+<section id="services">
+    {% include 'services.html' with hide_navbar=True hide_footer=True %}
+</section>
+
+<section id="doctors" class="py-5">
+    <div class="container text-center mb-5">
+        <h2 class="fw-bold">Meet Our Professional Doctors</h2>
+    </div>
+    {% include 'doctors.html' with hide_navbar=True hide_footer=True %}
+</section>
+
+<section id="contact">
+    {% include 'contact.html' with hide_navbar=True hide_footer=True %}
+</section>
+
+<section id="booking">
+    {% include 'booking.html' with hide_navbar=True hide_footer=True %}
+</section>
+
+<style>
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13, 110, 253, 0.5) !important; background-color: #0b5ed7 !important; }
+    .btn-outline-light:hover { transform: translateY(-3px); background-color: #ffffff !important; color: #0d6efd !important; box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2) !important; }
+</style>
+{% endblock %}

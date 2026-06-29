@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-4 text-dark mb-3">Clinical Care & Specializations</h1>
+        <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+            We offer comprehensive solutions across modern dentistry procedures to ensure your smile remains bright and healthy.
+        </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm p-4 text-start rounded-3" style="background-color: #ffffff;">
+                
+                <h3 class="fw-bold h4 mb-3 text-dark">Teeth Cleaning</h3>
+                <img src="{% static 'image/image1.png' %}" alt="Teeth Cleaning Procedure" class="img-fluid rounded mb-3" style="width: 100%; height: 200px; object-fit: cover;">
+                <p class="text-muted mb-0">
+                    Comprehensive diagnosis, scale removal, and polish structures keeping plaque build-ups isolated.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm p-4 text-start rounded-3" style="background-color: #ffffff;">
+                
+                <h3 class="fw-bold h4 mb-3 text-dark">Cosmetic Whitening</h3>
+                <img src="{% static 'image/image2.png' %}" alt="Cosmetic Whitening Result" class="img-fluid rounded mb-3" style="width: 100%; height: 200px; object-fit: cover;">
+                <p class="text-muted mb-0">
+                    Advanced bleaching techniques configured safely to restore tooth coloration properties safely.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm p-4 text-start rounded-3" style="background-color: #ffffff;">
+               
+                <h3 class="fw-bold h4 mb-3 text-dark">Dental Implants</h3>
+                <img src="{% static 'image/image3.png' %}" alt="Dental Implant Diagram" class="img-fluid rounded mb-3" style="width: 100%; height: 200px; object-fit: cover;">
+                <p class="text-muted mb-0">
+                    High durability titanium tooth replacement schemas restoring structural mastication completely.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm p-4 text-start rounded-3" style="background-color: #ffffff;">
+               
+                <h3 class="fw-bold h4 mb-3 text-dark">Root Canal</h3>
+                <img src="{% static 'image/image4.png' %}" alt="Root Canal Procedure" class="img-fluid rounded mb-3" style="width: 100%; height: 200px; object-fit: cover;">
+                <p class="text-muted mb-0">
+                    Precise endodontic treatments targeting deep nerve infections to preserve your natural smile structure.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm p-4 text-start rounded-3" style="background-color: #ffffff;">
+                
+                <h3 class="fw-bold h4 mb-3 text-dark">Orthodontics</h3>
+                <img src="{% static 'image/image5.png' %}" alt="Orthodontics Braces" class="img-fluid rounded mb-3" style="width: 100%; height: 200px; object-fit: cover;">
+                <p class="text-muted mb-0">
+                    Custom corrective brackets and clear aligners to fix structural bite patterns and misalignments.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm p-4 text-start rounded-3" style="background-color: #ffffff;">
+                
+                <h3 class="fw-bold h4 mb-3 text-dark">Pediatric Care</h3>
+                <img src="{% static 'image/image6.png' %}" alt="Pediatric Dental Care" class="img-fluid rounded mb-3" style="width: 100%; height: 200px; object-fit: cover;">
+                <p class="text-muted mb-0">
+                    Gentle, dedicated dental checkups and preventive sealants engineered specifically for developing children.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

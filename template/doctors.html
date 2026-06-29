@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Specialists - WhiteSmile Dental{% endblock %}
+
+{% block content %}
+<div class="position-relative overflow-hidden d-flex align-items-center mb-5" 
+     style="min-height: 40vh; background: linear-gradient(rgba(13, 110, 253, 0.7), rgba(0, 0, 0, 0.8)), url('{% static "image/image1.png" %}') no-repeat center center / cover;">
+    <div class="container py-5 text-center text-white position-relative z-3">
+        <span class="badge bg-light text-primary fw-bold mb-2 px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.85rem; letter-spacing: 1px;">
+            💎 EXPERT CARE
+        </span>
+        <h1 class="fw-extrabold display-4 mb-2" style="font-family: 'Poppins', sans-serif; font-weight: 800;">
+            Meet Our Professional Doctors
+        </h1>
+        <p class="fs-5 mx-auto opacity-90" style="font-family: 'Inter', sans-serif; max-width: 650px; color: #f0f4f8;">
+            Our team of certified dental professionals is here to care for your oral health and specialized treatments.
+        </p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        {% for doctor in doctors %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 text-center overflow-hidden rounded-4 transition-card" style="background-color: #ffffff;">
+                
+                <div class="position-relative pt-4 pb-2 bg-light-subtle d-flex justify-content-center align-items-center">
+                    {% if forloop.counter == 1 %}
+                        <img src="{% static 'image/image8.png' %}" alt="{{ doctor.name }}" class="rounded-4 border border-3 border-white shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% elif forloop.counter == 2 %}
+                        <img src="{% static 'image/image9.png' %}" alt="{{ doctor.name }}" class="rounded-4 border border-3 border-white shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% elif forloop.counter == 3 %}
+                        <img src="{% static 'image/image10.png' %}" alt="{{ doctor.name }}" class="rounded-4 border border-3 border-white shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% elif forloop.counter == 4 %}
+                        <img src="{% static 'image/image wa.png' %}" alt="{{ doctor.name }}" class="rounded-4 border border-3 border-white shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% elif forloop.counter == 5 %}
+                        <img src="{% static 'image/image12.png' %}" alt="{{ doctor.name }}" class="rounded-4 border border-3 border-white shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'image/image.png' %}" alt="{{ doctor.name }}" class="rounded-4 border border-3 border-white shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% endif %}
+                </div>
+                
+                <div class="card-body p-4 pt-2">
+                    <h4 class="card-title fw-bold text-dark mb-1">{{ doctor.name }}</h4>
+                    <p class="text-primary fw-semibold mb-2" style="font-size: 0.95rem;">{{ doctor.specialty }}</p>
+                    
+                    <hr class="my-3 mx-auto opacity-25" style="width: 80%;">
+                    
+                    <div class="text-start bg-light p-3 rounded-3 mb-3">
+                        <p class="mb-2 small text-dark"><strong>🎓 Qualification:</strong> {{ doctor.qualification }}</p>
+                        <p class="mb-2 small text-dark"><strong>⏳ Experience:</strong> {{ doctor.experience }} Years</p>
+                    </div>
+
+                    <a href="{% url 'booking' %}" class="btn btn-primary w-100 fw-bold py-2 shadow-sm" style="border-radius: 8px;">
+                        Book Appointment
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5 text-muted">
+            <h3>No profiles configured yet. Check Django Admin!</h3>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .transition-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .transition-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.1) !important;
+    }
+</style>
+{% endblock %}
